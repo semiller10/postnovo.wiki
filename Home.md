@@ -1,1 +1,1 @@
-Welcome to the postnovo wiki!
+This wiki provides instructions for the use of Postnovo.
