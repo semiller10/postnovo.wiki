@@ -1,1 +1,1 @@
-This wiki provides instructions for the use of Postnovo.
+This wiki provides instructions for Postnovo.
