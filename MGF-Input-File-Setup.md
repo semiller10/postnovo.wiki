@@ -14,13 +14,16 @@ Postnovo will first confirm that the minimum necessary information is in the spe
    RTINSECONDS=<RT>  
 
     a. Multiple MGF files can be merged with `format_mgf`. `scan_table.<sample>.reformat.tsv` not only maps the new to the old scan numbers, but also to the original MGF files.  
-`python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf`  
+
+   `python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf`  
 
     b. A number of spectra can be randomly subsampled, here 50,000:  
-`python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf --subsample 50000`
+
+   `python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf --subsample 50000`
 
     c. Additional information must be provided to produce an MGF file for DeepNovo prediction or training, as the MGF file must have an additional "SEQ" header line. For prediction, this SEQ will be a placeholder, whereas for training, this SEQ must be a high-confidence database search PSM.  
-This is an example command to produce an MGF file for DeepNovo prediction:  
+
+   This is an example command to produce an MGF file for DeepNovo prediction:  
 
    `python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf --deepnovo`  
     
