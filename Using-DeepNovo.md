@@ -14,7 +14,7 @@ DeepNovo is a high quality de novo sequencing program that can optionally be use
 
    `postnovo train_deepnovo --frag_resolution low --tensorflow tensorflow.img --slurm --partition ivyb --cpu 20 --mem 16 --time_limit 36`  
 
-   Postnovo can also run DeepNovo at individually selected mass tolerances.  
+   Postnovo can also run DeepNovo at selected mass tolerances.  
 
    `postnovo train_deepnovo --frag_mass_tols 0.03 0.05 --tensorflow tensorflow.img --slurm --partition ivyb --cpu 20 --mem 32 --time_limit 36`  
 
