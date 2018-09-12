@@ -1,4 +1,14 @@
-DeepNovo is a high quality de novo sequencing program that can optionally be used with Postnovo. DeepNovo performs de novo sequencing with neural networks in TensorFlow. The Postnovo `train_deepnovo` and `predict_deepnovo` subcommands run DeepNovo in a Docker TensorFlow container via Singularity.  
+DeepNovo is a high quality de novo sequencing program that can optionally be used with Postnovo. DeepNovo performs de novo sequencing with neural networks in TensorFlow.  
+
+Certain files must be manually downloaded and placed in the appropriate directory.  
+`knapsack.py` is required to run DeepNovo and should be placed in `postnovo/deepnovo/`.  
+LINK  
+High resolution yeast data (including a training dataset of 50,000 spectra) should be placed in `postnovo/deepnovo/data.training/`.  
+LINK  
+Low resolution yeast data (including a training dataset of 100,000 spectra) should be placed in `postnovo/deepnovo/data.training/`.  
+LINK  
+
+The Postnovo `train_deepnovo` and `predict_deepnovo` subcommands run DeepNovo in a Docker TensorFlow container via Singularity.  
 
 1. The Docker container contains all of TensorFlow's dependencies, allowing it to be run on any OS. Building the container usually requires root privileges, so on a shared resource, ask your sys admin to build it for you.  
 
