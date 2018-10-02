@@ -15,17 +15,17 @@ Postnovo will first confirm that the minimum necessary information is in the spe
 
     a. Multiple MGF files can be merged with `format_mgf`. `scan_table.<sample>.reformat.tsv` not only maps the new to the old scan numbers, but also to the original MGF files.  
 
-   `python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf`  
+   `python main.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf`  
 
     b. A number of spectra can be randomly subsampled, here 50,000:  
 
-   `python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf --subsample 50000`
+   `python main.py format_mgf --mgfs sample1.mgf sample2.mgf --subsample 50000`
 
     c. Additional information must be provided to produce an MGF file for DeepNovo prediction or training, as the MGF file must have an additional "SEQ" header line. For prediction, this SEQ will be a placeholder, whereas for training, this SEQ must be a high-confidence database search PSM.  
 
    This is an example command to produce an MGF file for DeepNovo prediction:  
 
-   `python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf --deepnovo`  
+   `python main.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf --deepnovo`  
     
     For DeepNovo training, a tab-separated file of high-confidence database search results must be provided. The first column contains the scan number in the corresponding MGF input file, and the second column contains the peptide sequence, with any PTM symbols having the MSGF+ mass difference format with two decimal places, e.g., C(+57.02).  
 
@@ -37,4 +37,4 @@ Postnovo will first confirm that the minimum necessary information is in the spe
 
     This is an example command to produce an MGF file for DeepNovo training:  
 
-   `python __init__.py format_mgf --mgfs sample1.mgf sample2.mgf --deepnovo --db_searches sample1.psm.tsv sample2.psm.tsv`
+   `python main.py format_mgf --mgfs sample1.mgf sample2.mgf --deepnovo --db_searches sample1.psm.tsv sample2.psm.tsv`
