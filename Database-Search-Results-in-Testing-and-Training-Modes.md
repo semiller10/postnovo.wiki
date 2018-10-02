@@ -9,6 +9,6 @@ Here are template commands for MSGF+ and Postnovo, for a high resolution dataset
 
 2. `java -Xmx16g -cp MSGFPlus.jar edu.ucsd.msjava.ui.MzIDToTsv -i /path/to/dataset.mzid -showDecoy 1`  
 
-3. `python -m postnovo.__init__ test --iodir /path/to --frag_method HCD --frag_resolution high --denovogui --mgf dataset.mgf --db_search dataset.ref.tsv --ref_fasta ref.fasta --cpus 32`  
+3. `python python main.py test --iodir /path/to --frag_method HCD --frag_resolution high --denovogui --mgf dataset.mgf --db_search dataset.ref.tsv --ref_fasta ref.fasta --cpus 32`  
 
 Postnovo determines FDR q-values from decoy matches and retains PSMs meeting a 1% FDR threshold. These selected PSMs are written to `/path/to/dataset.ref.0.01.tsv`.
