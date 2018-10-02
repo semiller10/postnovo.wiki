@@ -8,7 +8,7 @@ LINK
 Low resolution yeast data (including a training dataset of 100,000 spectra) should be placed in `postnovo/deepnovo/data.training/`.  
 LINK  
 
-Remember to use `postnovo format_mgf` to reformat MGF input files for DeepNovo (see ["MGF Input File Setup"](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Setup)).  
+Remember to use `postnovo format_mgf` to reformat MGF input files for DeepNovo (see [MGF Input File Setup](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Setup)).  
 
 The Postnovo `train_deepnovo` and `predict_deepnovo` subcommands run DeepNovo in a Docker TensorFlow container via Singularity.  
 
