@@ -20,18 +20,18 @@ The Postnovo `train_deepnovo` and `predict_deepnovo` subcommands run DeepNovo in
 
    Here is an example of training with the default set of high mass tolerances (0.01, 0.03, 0.05, 0.1, 0.5 Da) on a cluster partition with 64 GB of memory per node. Higher resolutions require more memory, since resolution corresponds to the size of the array representing the spectrum. 0.01 Da requires >32 GB; 0.03 and 0.05 Da require 16-32 GB; and 0.1-0.7 Da require <16 GB.  
 
-   `postnovo train_deepnovo --frag_resolution high --tensorflow tensorflow.img --slurm --partition ivyb --cpu 20 --mem MaxMemPerNode --time_limit 36`  
+   `python main.py train_deepnovo --frag_resolution high --tensorflow tensorflow.img --slurm --partition ivyb --cpu 20 --mem MaxMemPerNode --time_limit 36`  
 
    Here is another example of training with the default set of low mass tolerances (0.2, 0.3, 0.4, 0.5, 0.6, 0.7 Da), now using 16 GB of memory.  
 
-   `postnovo train_deepnovo --frag_resolution low --tensorflow tensorflow.img --slurm --partition ivyb --cpu 20 --mem 16 --time_limit 36`  
+   `python main.py train_deepnovo --frag_resolution low --tensorflow tensorflow.img --slurm --partition ivyb --cpu 20 --mem 16 --time_limit 36`  
 
    Postnovo can also run DeepNovo at selected mass tolerances.  
 
-   `postnovo train_deepnovo --frag_mass_tols 0.03 0.05 --tensorflow tensorflow.img --slurm --partition ivyb --cpu 20 --mem 32 --time_limit 36`  
+   `python main.py train_deepnovo --frag_mass_tols 0.03 0.05 --tensorflow tensorflow.img --slurm --partition ivyb --cpu 20 --mem 32 --time_limit 36`  
 
 3. Running DeepNovo from a directory outside the scope of the Docker container requires additional options. If the container is built in `/home/samuelmiller/` but Postnovo and its DeepNovo subdirectories are located in `/project/`, then the container will not automatically see directories in `project` -- the external directories must be mapped to the container as "bind mounts." (According to Singularity docs, bind paths may not always be enabled by the sys admin.) The names of the bind source and destination directories must be the same, e.g., `/home/samuelmiller/postnovo/` and `/project/postnovo/`. Postnovo requires that the user specify a directory called `postnovo` within the container's scope, corresponding to the `postnovo` source directory, and properly named DeepNovo subdirectories will be automatically created as bind points within the `postnovo` destination directory for each DeepNovo job.  
 
    For example, if the user is running Postnovo from `/project/postnovo/`:  
 
-   `postnovo train_deepnovo --frag_resolution high --tensorflow /home/samuelmiller/tensorflow.img --slurm --bind_destination /home/samuelmiller/postnovo/ --partition ivyb --cpu 20 --mem MaxMemPerNode --time_limit 36`
+   `python main.py train_deepnovo --frag_resolution high --tensorflow /home/samuelmiller/tensorflow.img --slurm --bind_destination /home/samuelmiller/postnovo/ --partition ivyb --cpu 20 --mem MaxMemPerNode --time_limit 36`
