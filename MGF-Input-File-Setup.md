@@ -1,40 +1,27 @@
-The de novo sequencing tools used by Postnovo require MGF input files. A specific MGF header format is necessary for these tools and Postnovo. Following these steps will best guarantee proper formatting -- these steps have been tested with RAW files.
+The de novo sequencing tools used by Postnovo require MGF input files. A specific MGF header format is necessary for these tools and Postnovo. Following these steps will best ensure proper formatting.
 
-1. Use the ProteoWizard `msconvert` tool to convert the RAW file to an mzML file, with peak picking and charge state prediction (important if charges are not provided). Vendor file conversion only works on Windows.  
+1. Use the ProteoWizard `msconvert` tool to convert the RAW file to an MGF file. Vendor file conversion only works on Windows.
 
-   `msconvert.exe sample.raw --mgf --filter "peakPicking" --filter "zeroSamples removeExtra" --filter "chargeStatePredictor" --filter "titleMaker File: ""<SourcePath>""";" SpectrumID: ""<Index>""";" scans: ""<ScanNumber>""" --outfile sample.mgf`  
+   `msconvert YOUR_FILE.raw --mgf --filter "titleMaker Run: <RunID>, Index: <Index>, Scan: <ScanNumber>"`
 
-2. Use the Postnovo `format_mgf` subcommand to finish formatting the MGF files. Scan "numbers" will be changed to integers from 1 to N in the output MGF, as non-numeric and duplicate scan numbers cannot be used by some of the tools. A file called `scan_table.<sample>.reformat.tsv` is produced to show the mapping of the new to the old scan numbers.  
-Postnovo will first confirm that the minimum necessary information is in the spectrum header:  
+2. Use the Postnovo `format_mgf` subcommand to make the MGF file compatible with de novo sequencing tools. In the `format_mgf` MGF output, spectrum indices and scan IDs are changed to integers from 1 to N, as non-numeric and duplicate IDs do not work with some of the tools. Information on the old IDs is preserved in the TITLE line of new MGF spectrum headers.
 
-   BEGIN IONS  
-   TITLE=File: <SourcePath>; SpectrumID: <Index>; Scans: <Scan>  
-   PEPMASS=<M/Z>  
-   CHARGE=<Charge>  
-   RTINSECONDS=<RT>  
+   a. Multiple input MGF files can be merged into a single output file:
 
-    a. Multiple MGF files can be merged with `format_mgf`. `scan_table.<sample>.reformat.tsv` not only maps the new to the old scan numbers, but also to the original MGF files.  
+   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf /path/to/sample3.mgf`
 
-   `python main.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf`  
+   b. Spectra can be randomly subsampled from the input: 
 
-    b. A number of spectra can be randomly subsampled, here 50,000:  
+   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --subsample 10000`
 
-   `python main.py format_mgf --mgfs sample1.mgf sample2.mgf --subsample 50000`
+   c. By default, spectra with a very low precursor mass (below 200 Da) are removed to avoid problems with Novor. This cutoff can be changed; to retain all spectra regardless of precursor mass, use a value of 0:
 
-    c. Additional information must be provided to produce an MGF file for DeepNovo prediction or training, as the MGF file must have an additional "SEQ" header line. For prediction, this SEQ will be a placeholder, whereas for training, this SEQ must be a high-confidence database search PSM.  
+   `python main.py format_mgf --mgfs /path/to/sample.mgf --remove_low_mass 0`
 
-   This is an example command to produce an MGF file for DeepNovo prediction:  
+   d. DeepNovo training requires a "correct" (FDR-controlled) peptide sequence for each spectrum. `format_mgf` can use MSGF+ TSV-formatted database search results to create MGF files properly formatted for DeepNovo training. See the help output from `format_mgf` for details on recognized tabular input.
 
-   `python main.py format_mgf --mgfs sample1.mgf sample2.mgf sample3.mgf --deepnovo`  
-    
-    For DeepNovo training, a tab-separated file of high-confidence database search results must be provided. The first column contains the scan number in the corresponding MGF input file, and the second column contains the peptide sequence, with any PTM symbols having the MSGF+ mass difference format with two decimal places, e.g., C(+57.02).  
+   `python main.py format_mgf --mgfs /path/to/sample.mgf --db_searches /path/to/sample1.db.tsv`
 
-    | Scan | Peptide |
-    |:---:|:---:|
-    | F1:242 | NTISEAGDKLEQADKDTVTK |
-    | F1:391 | QVM(+15.99)KSFNWYK |
-    | ... | ... |
+   e. `format_mgf` can also filter the database search results to a specified value. Here is an example filtering to an FDR of 0.1% across all input spectra and subsampling 10,000 spectra:
 
-    This is an example command to produce an MGF file for DeepNovo training:  
-
-   `python main.py format_mgf --mgfs sample1.mgf sample2.mgf --deepnovo --db_searches sample1.psm.tsv sample2.psm.tsv`
+   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --db_searches /path/to/sample1.db.tsv /path/to/sample2.db.tsv --screen_fdr 0.001 --subsample 10000`
