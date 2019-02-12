@@ -22,6 +22,12 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    `python main.py format_mgf --mgfs /path/to/sample.mgf --db_searches /path/to/sample1.db.tsv`
 
-   e. `format_mgf` can also filter the database search results to a specified value. Here is an example filtering to an FDR of 0.1% across all input spectra and subsampling 10,000 spectra:
+   e. Here are example MSGF+ commands to produce a TSV file:
+
+   `java -Xmx16g -jar MSGFPlus.jar -s /path/to/sample.mgf -d /path/to/db.fasta -t 10ppm -m 3 -ti -1,2 -tda 1 -mod /path/to/mods.txt -o /path/to/sample.db.mzid`
+
+   `java -Xmx16g -cp MSGFPlus.jar edu.ucsd.msjava.ui.MzIDToTsv -i /path/to/sample.db.mzid -showDecoy 1`
+
+   f. Postnovo `format_mgf` can also filter the database search results to a specified value. Here is an example filtering to an FDR of 0.1% across all input spectra and subsampling 10,000 spectra:
 
    `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --db_searches /path/to/sample1.db.tsv /path/to/sample2.db.tsv --screen_fdr 0.001 --subsample 10000`
