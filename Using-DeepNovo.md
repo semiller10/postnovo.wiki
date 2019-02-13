@@ -1,3 +1,31 @@
+[DeepNovo](https://github.com/nh2tran/DeepNovo) is a powerful de novo sequencing tool that can optionally be used with Postnovo. DeepNovo finds sequences using neural networks in TensorFlow.
+
+1. Default DeepNovo models for low and high resolution data can be downloaded. The folder, "deepnovo_train_default", containing either or both of the folders for low and high resolution data, should placed in the "postnovo/deepnovo" directory.
+
+   https://drive.google.com/open?id=15YKHqa-JMK46UT6Rj4Tp8_hwlCNqUehn
+
+2. The spectra used to create the default models were randomly subsampled from the yeast datasets employed in the [DeepNovo paper](https://www.pnas.org/content/pnas/suppl/2017/07/17/1705691114.DCSupplemental/pnas.201705691SI.pdf). Peptide sequences were assigned using MSGF+ (1% FDR). Although the deamidation of N and Q were allowed in the database search, spectra assigned peptide sequences with these PTMs were excluded from the DeepNovo training data, as other de novo programs used by Postnovo only allow the common C and M PTMs.
+
+   a. Full low-resolution dataset, from [Hebert et al.](http://www.mcponline.org/content/13/1/339.long):
+
+   https://chorusproject.org/anonymous/download/experiment/-8823069691100997209
+
+   b. Full high-resolution dataset, from [PXD003868](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD003868):
+
+   ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2016/12/PXD003868/BY_04_1.raw
+
+   c. Low-resolution spectra were subsampled and split into training (100,000 spectra), validation (18,000), and testing (2,000) files:
+
+   link
+
+   c. The full dataset from <yeast study> randomly subsampled for spectra to train high resolution models:
+
+   link
+
+   d. The 100,000 subsampled spectra used to create the high resolution models, split into training (40,000 spectra), validation (9,000), and testing (1,000) files:
+
+   link
+
 DeepNovo is a high quality de novo sequencing program that can optionally be used with Postnovo. DeepNovo performs de novo sequencing with neural networks in TensorFlow.  
 
 Certain files must be manually downloaded and placed in the appropriate directory.  
