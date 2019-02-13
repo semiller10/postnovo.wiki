@@ -1,6 +1,12 @@
 [DeepNovo](https://github.com/nh2tran/DeepNovo) is a powerful de novo sequencing tool that can optionally be used with Postnovo. DeepNovo finds sequences using neural networks in TensorFlow.
 
-1. Default DeepNovo models for low and high resolution data can be downloaded. The folder, "deepnovo_train_default", containing either or both of the folders for low and high resolution data, should placed in the "postnovo/deepnovo" directory.
+1. Certain large files must be downloaded to run DeepNovo.
+
+   a. knapsack.py should be placed in the folder, "postnovo/deepnovo/".
+
+   https://drive.google.com/open?id=1N_CQPQlSbAW_fShocE9gMB1oFUjcZKOY
+
+   b. Default DeepNovo models for low and high resolution data can be downloaded. Folders for low and/or high resolution data should placed in "postnovo/deepnovo/" as needed:
 
    https://drive.google.com/open?id=15YKHqa-JMK46UT6Rj4Tp8_hwlCNqUehn
 
@@ -16,15 +22,11 @@
 
    c. Low-resolution spectra were subsampled and split into training (100,000 spectra), validation (18,000), and testing (2,000) files:
 
-   link
+   https://drive.google.com/open?id=1P0My9WR6L5E7VPUHGr6R48bIFxgTKOCq
 
-   c. The full dataset from <yeast study> randomly subsampled for spectra to train high resolution models:
+   d. High-resolution spectra were subsampled and split into into training (40,000 spectra), validation (9,000), and testing (1,000) files. Fewer high-res than low-res spectra were sampled to ensure that training didn't take too long in either case.
 
-   link
-
-   d. The 100,000 subsampled spectra used to create the high resolution models, split into training (40,000 spectra), validation (9,000), and testing (1,000) files:
-
-   link
+   https://drive.google.com/open?id=1lgcLOUHQxBqWlF0YTyRbIKNpCFoct6XQ
 
 DeepNovo is a high quality de novo sequencing program that can optionally be used with Postnovo. DeepNovo performs de novo sequencing with neural networks in TensorFlow.  
 
