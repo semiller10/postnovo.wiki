@@ -2,11 +2,11 @@
 
 1. Certain large files must be downloaded to run DeepNovo.
 
-   a. DeepNovo requires a TensorFlow Singularity image. Superuser privileges may be required to build the Singularity image (contact your sysadmin). In Singularity versions starting with v.2.4, import and build the Docker TensorFlow image with the following command:
+   a. Postnovo runs DeepNovo in a TensorFlow Singularity container. Superuser privileges may be required to build the Singularity container image (contact your sysadmin). In Singularity versions starting with v.2.4, import and build the Docker TensorFlow image with the following command:
 
    `singularity build tensorflow.simg docker://tensorflow/tensorflow:latest`
 
-   In Singularity versions prior to v.2.4, two commands are needed. The `size` argument allocates space for the container, in MB.
+   In Singularity versions prior to v.2.4, the build command is not used, and the following commands can be used instead. The `size` specifies the size of the image in MB.
 
    `singularity create --size 4000 tensorflow.simg`
    `singularity import tensorflow.simg docker://tensorflow/tensorflow:latest`
@@ -37,15 +37,7 @@
 
    https://drive.google.com/open?id=1lgcLOUHQxBqWlF0YTyRbIKNpCFoct6XQ
 
-DeepNovo is a high quality de novo sequencing program that can optionally be used with Postnovo. DeepNovo performs de novo sequencing with neural networks in TensorFlow.  
 
-Certain files must be manually downloaded and placed in the appropriate directory.  
-`knapsack.py` is required to run DeepNovo and should be placed in `postnovo/deepnovo/`.  
-LINK  
-High resolution yeast data (including a training dataset of 50,000 spectra) should be placed in `postnovo/deepnovo/data.training/`.  
-LINK  
-Low resolution yeast data (including a training dataset of 100,000 spectra) should be placed in `postnovo/deepnovo/data.training/`.  
-LINK  
 
 Remember to use `postnovo format_mgf` to reformat MGF input files for DeepNovo (see [MGF Input File Setup](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Setup)).  
 
