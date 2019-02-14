@@ -15,7 +15,7 @@
 
    https://drive.google.com/open?id=1N_CQPQlSbAW_fShocE9gMB1oFUjcZKOY
 
-   c. Default DeepNovo models for low and high resolution data can be downloaded. Folders for low and/or high resolution data should placed in "postnovo/deepnovo/" as needed:
+   c. Multiple DeepNovo models are needed for low- and high-resolution spectra. "Default" models are in the low- and high-res folders at the following link. These folders should placed as needed in "postnovo/deepnovo/".
 
    https://drive.google.com/open?id=15YKHqa-JMK46UT6Rj4Tp8_hwlCNqUehn
 
