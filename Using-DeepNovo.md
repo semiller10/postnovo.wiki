@@ -6,7 +6,7 @@
 
    `singularity build tensorflow.simg docker://tensorflow/tensorflow:latest`
 
-   In Singularity versions prior to v.2.4, the build command is not used, and the following commands can be used instead. The `size` specifies the size of the image in MB.
+   In Singularity versions prior to v.2.4, the build command is not used, and the following commands can be used instead. The `size` option specifies the size of the image in MB.
 
    `singularity create --size 4000 tensorflow.simg`
    `singularity import tensorflow.simg docker://tensorflow/tensorflow:latest`
