@@ -2,11 +2,20 @@
 
 1. Certain large files must be downloaded to run DeepNovo.
 
-   a. knapsack.py should be placed in the folder, "postnovo/deepnovo/".
+   a. DeepNovo requires a TensorFlow Singularity image. Superuser privileges may be required to build the Singularity image (contact your sysadmin). In Singularity versions starting with v.2.4, import and build the Docker TensorFlow image with the following command:
+
+   `singularity build tensorflow.simg docker://tensorflow/tensorflow:latest`
+
+   In Singularity versions prior to v.2.4, two commands are needed. The `size` argument allocates space for the container, in MB.
+
+   `singularity create --size 4000 tensorflow.simg`
+   `singularity import tensorflow.simg docker://tensorflow/tensorflow:latest`
+
+   b. knapsack.py should be placed in the folder, "postnovo/deepnovo/".
 
    https://drive.google.com/open?id=1N_CQPQlSbAW_fShocE9gMB1oFUjcZKOY
 
-   b. Default DeepNovo models for low and high resolution data can be downloaded. Folders for low and/or high resolution data should placed in "postnovo/deepnovo/" as needed:
+   c. Default DeepNovo models for low and high resolution data can be downloaded. Folders for low and/or high resolution data should placed in "postnovo/deepnovo/" as needed:
 
    https://drive.google.com/open?id=15YKHqa-JMK46UT6Rj4Tp8_hwlCNqUehn
 
