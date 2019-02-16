@@ -4,7 +4,7 @@ Postnovo trains and runs de novo sequencing programs at multiple fragment mass t
 
    a. Postnovo sets up default DeepNovo models with the following command:
 
-   `python main.py train_deepnovo --default --container /path/to/tensorflow.simg`
+   `python main.py default_deepnovo_setup --container /path/to/tensorflow.simg`
 
    b. Create a properly formatted MGF file with the training spectra (see [Wiki: MGF Input File Setup](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Setup)). I have found that training takes ~12 hours with ~100,000 low-res spectra or ~50,000 high-res spectra, running training tasks in parallel with 12 CPUs per task.
 
