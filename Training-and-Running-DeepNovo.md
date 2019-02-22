@@ -41,3 +41,5 @@ Postnovo trains and runs de novo sequencing programs at multiple fragment mass t
    b. Here is an example of prediction on a compute cluster via Slurm. The jobs run on nodes of the "smallmem" partition, each job using 16 CPUs and a maximum of 20 GB of memory for up to 36 hours. A maximum of ~16 GB is required, with the most memory needed for low fragment mass tolerance values and less memory for higher values.
 
    `python main.py predict_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/sample.mgf --frag_resolution high --slurm --partition smallmem --cpu 16 --mem 20 --time_limit 36`
+
+3. It can take a few minutes for the DeepNovo processes at each fragment mass tolerance parameterization to start. The Postnovo command can be run in the background (with " &" at the end of the command), and upon logging out of the server, this will not cause the DeepNovo processes to exit.
