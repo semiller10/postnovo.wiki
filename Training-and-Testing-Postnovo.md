@@ -15,3 +15,7 @@
    `java -Xmx3500 -cp /path/to/postnovo/MSGFPlus_v20190220/MSGFPlus.jar edu.ucsd.msjava.ui.MzIDToTsv -i /path/to/training_spectra_dir/msgf_output.mzid -showDecoy 1`
 
    d. Specific columns from the MSGF+ output are used by Postnovo. Tools other than MSGF+ can be used if the output is adapted to the following format, including identical column headers and PTM symbols in peptide sequences. <INSERT A SAMPLE TABLE>
+
+2. Plots. `--make_plots` option.
+
+   a. "Feature importances" are plotted for each of Postnovo's random forest models. (Postnovo produces a separate model for each de novo sequencing tool and for each combination of tools.) Two plots are produced for each model: one showing a bar for every feature, and the other simplifying the previous plot by showing a bar for each "class" of features. Feature importance is measured as the mean decrease in Gini impurity across decision trees. Error bars are one standard deviation in feature importance across decision trees.
