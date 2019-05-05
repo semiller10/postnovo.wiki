@@ -2,7 +2,7 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
 1. Use the ProteoWizard `msconvert` tool to convert the RAW file to an MGF file. Vendor file conversion only works on Windows.
 
-   `msconvert YOUR_FILE.raw --mgf --filter "titleMaker Run: <RunID>, Index: <Index>, Scan: <ScanNumber>"`
+   `msconvert YOUR_FILE.raw --mgf --filter "titleMaker Run: <RunId>, Index: <Index>, Scan: <ScanNumber>"`
 
 2. Use the Postnovo `format_mgf` subcommand to make the MGF file compatible with de novo sequencing tools. In the `format_mgf` MGF output, spectrum indices and scan IDs are changed to integers from 1 to N, as non-numeric and duplicate IDs do not work with some of the tools. Information on the old IDs is preserved in the TITLE line of new MGF spectrum headers.
 
