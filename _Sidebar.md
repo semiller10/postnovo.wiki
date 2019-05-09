@@ -3,3 +3,4 @@
 * [DeepNovo Installation](https://github.com/semiller10/postnovo/wiki/DeepNovo-Installation)
 * [Training and Running DeepNovo](https://github.com/semiller10/postnovo/wiki/Training-and-Running-DeepNovo)
 * [Training and Testing Postnovo](https://github.com/semiller10/postnovo/wiki/Training-and-Testing-Postnovo)
+* [Predicting with Postnovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-Postnovo)
