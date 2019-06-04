@@ -8,19 +8,19 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    a. Multiple input MGF files can be merged into a single output file:
 
-   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf /path/to/sample3.mgf`
+   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf /path/to/sample3.mgf --out /path/to/reformatted_samples.mgf`
 
    b. Spectra can be randomly subsampled from the input: 
 
-   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --subsample 10000`
+   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --subsample 10000 --out /path/to/reformatted_samples.mgf`
 
    c. By default, spectra with a very low precursor mass (below 200 Da) are removed to avoid problems with Novor. This cutoff can be changed; to retain all spectra regardless of precursor mass, use a value of 0:
 
-   `python main.py format_mgf --mgfs /path/to/sample.mgf --remove_low_mass 0`
+   `python main.py format_mgf --mgfs /path/to/sample.mgf --remove_low_mass 0 --out /path/to/reformatted_sample.mgf`
 
-   d. DeepNovo training requires a "correct" (FDR-controlled) peptide sequence for each spectrum. `format_mgf` can use MSGF+ TSV-formatted database search results to create MGF files properly formatted for DeepNovo training. See the help output from `format_mgf` for details on recognized tabular input.
+   d. Training DeepNovo requires a "correct" (FDR-controlled) peptide sequence for each spectrum. `format_mgf` can use MSGF+ TSV-formatted database search results to create MGF files properly formatted for DeepNovo training. See the help output from `format_mgf` for details on recognized tabular input.
 
-   `python main.py format_mgf --mgfs /path/to/sample.mgf --db_searches /path/to/sample1.db.tsv`
+   `python main.py format_mgf --mgfs /path/to/sample.mgf --db_searches /path/to/sample1.db.tsv --out /path/to/reformatted_sample.mgf`
 
    e. Here are example MSGF+ commands to produce a TSV file:
 
@@ -30,4 +30,4 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    f. Postnovo `format_mgf` can also filter the database search results to a specified value. Here is an example filtering to an FDR of 0.1% across all input spectra and subsampling 10,000 spectra:
 
-   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --db_searches /path/to/sample1.db.tsv /path/to/sample2.db.tsv --screen_fdr 0.001 --subsample 10000`
+   `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --db_searches /path/to/sample1.db.tsv /path/to/sample2.db.tsv --screen_fdr 0.001 --subsample 10000 --out reformatted_samples.mgf`
