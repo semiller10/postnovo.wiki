@@ -4,7 +4,7 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    `msconvert YOUR_FILE.raw --mgf --filter "titleMaker Run: <RunId>, Index: <Index>, Scan: <ScanNumber>"`
 
-For peak picking and removal of zero intensity peaks, add additional filters.
+   For peak picking and removal of zero intensity peaks, add additional filters.
 
    `msconvert YOUR_FILE.raw --mgf --filter "peakPicking vendor" --filter "zeroSamples removeExtra" --filter "titleMaker Run: <RunId>, Index: <Index>, Scan: <ScanNumber>"`
 
