@@ -1,4 +1,4 @@
-[DeepNovo](https://github.com/nh2tran/DeepNovo) is a powerful de novo sequencing tool that can optionally be used with Postnovo. DeepNovo finds sequences using neural networks in TensorFlow.
+[DeepNovo](https://github.com/nh2tran/DeepNovo) is a powerful de novo sequencing tool that can optionally (and should optimally) be used with Postnovo. DeepNovo finds sequences using neural networks in TensorFlow.
 
 1. Certain large files must be downloaded to run DeepNovo.
 
@@ -11,7 +11,7 @@
    `singularity create --size 4000 tensorflow.simg`
    `singularity import tensorflow.simg docker://tensorflow/tensorflow:latest`
 
-   b. knapsack.py should be placed in the folder, "postnovo/deepnovo/".
+   b. Download knapsack.py and place it in the folder, "postnovo/deepnovo/".
 
    https://drive.google.com/open?id=1N_CQPQlSbAW_fShocE9gMB1oFUjcZKOY
 
@@ -19,7 +19,7 @@
 
    https://drive.google.com/open?id=15YKHqa-JMK46UT6Rj4Tp8_hwlCNqUehn
 
-2. The spectra used to create the default models were randomly subsampled from the yeast datasets employed in the [DeepNovo paper](https://www.pnas.org/content/pnas/suppl/2017/07/17/1705691114.DCSupplemental/pnas.201705691SI.pdf). Peptide sequences were assigned using MSGF+ (1% FDR). Although the deamidation of N and Q were allowed in the database search, spectra assigned peptide sequences with these PTMs were excluded from the DeepNovo training data, as other de novo programs used by Postnovo only allow the common C and M PTMs.
+2. The spectra used to create the default models were randomly subsampled from the yeast datasets employed in the [DeepNovo paper](https://www.pnas.org/content/pnas/suppl/2017/07/17/1705691114.DCSupplemental/pnas.201705691SI.pdf), in line with how models were trained in the study. Peptide sequences were assigned to spectra using MSGF+ (1% FDR). Although the deamidation of N and Q were allowed in the database search, spectra assigned peptide sequences with these PTMs were excluded from the DeepNovo training data, as other de novo programs used by Postnovo only allow the standard C and M PTMs.
 
    a. Full low-resolution dataset, from [Hebert et al.](http://www.mcponline.org/content/13/1/339.long):
 
@@ -33,6 +33,6 @@
 
    https://drive.google.com/open?id=1P0My9WR6L5E7VPUHGr6R48bIFxgTKOCq
 
-   d. High-resolution spectra were subsampled and split into into training (40,000 spectra), validation (9,000), and testing (1,000) files. Fewer high-res than low-res spectra were sampled to ensure that training didn't take too long in either case.
+   d. High-resolution spectra were subsampled and split into into training (40,000 spectra), validation (9,000), and testing (1,000) files. Fewer high-res than low-res spectra were sampled to ensure that training didn't take too long.
 
    https://drive.google.com/open?id=1lgcLOUHQxBqWlF0YTyRbIKNpCFoct6XQ
