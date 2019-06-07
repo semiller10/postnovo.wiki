@@ -8,13 +8,17 @@
 
    `python main.py train --mgf /path/to/training_spectra_with_new_headers.mgf --frag_method CID --frag_resolution low --ref_fasta /path/to/reference_proteins.fasta --db_search /path/to/msgf_psms_with_old_headers.tsv --reconcile_spectrum_ids --cpus 16`
 
-   **c.** As an alternative to running MSGF+ via Postnovo, here is an example of the standalone commands. The argument for -inst should be 2 for Q-Exactive instruments, and for other instruments, 0 for low-res MS2 spectra and 1 for high-res spectra.
+   **c.** As an alternative to running MSGF+ via Postnovo, here is an example of the standalone commands. The argument for `-inst` should be `2` for Q-Exactive instruments; for other instruments, `0` for low-res MS2 spectra and `1` for high-res MS2 spectra. The argument for `-m` should be `1` for CID and `3` for HCD.
 
-   `java -Xmx3500M -jar /path/to/postnovo/MSGFPlus_v20190220/MSGFPlus.jar -s /path/to/training_spectra.mgf -d /path/to/reference_proteins.fasta -t 10ppm -ti -1,2 -thread 16 -m 1 -inst 1 -mod /path/to/postnovo/MSGFPlus_v20190220/MSGFPlus_Mods.txt`
+   `java -Xmx3500M -jar /path/to/postnovo/MSGFPlus_v20190220/MSGFPlus.jar -s /path/to/training_spectra.mgf -d /path/to/reference_proteins.fasta -t 10ppm -ti -1,2 -thread 16 -m 3 -inst 1 -mod /path/to/postnovo/MSGFPlus_v20190220/MSGFPlus_Mods.txt`
 
    `java -Xmx3500 -cp /path/to/postnovo/MSGFPlus_v20190220/MSGFPlus.jar edu.ucsd.msjava.ui.MzIDToTsv -i /path/to/training_spectra_dir/msgf_output.mzid -showDecoy 1`
 
-   **d.** Specific columns from the MSGF+ output are used by Postnovo. Tools other than MSGF+ can be used if the output is adapted to the following format, including identical column headers and PTM symbols in peptide sequences. <INSERT A SAMPLE TABLE>
+   **d.** Specific columns from the MSGF+ output are used by Postnovo. Tools other than MSGF+ can be used if the output is adapted to the following format, including identical column headers and PTM symbols (C+57.021, M+15.995) in peptide sequences.
+
+| ScanNum | Peptide | QValue |
+| ------- | ------- | ------ |
+| a       | a       | a      |
 
 2. Plots. `--make_plots` option.
 
