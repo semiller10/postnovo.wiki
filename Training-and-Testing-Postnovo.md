@@ -1,14 +1,14 @@
 1. FDR-controlled peptide-spectrum matches (PSMs) are needed to cross-validate de novo sequence predictions. Postnovo recognizes FDR-controlled results in the TSV format produced by MSGF+ database search.
 
-   **a.** MSGF+ can be run by Postnovo as part of the training or testing routine. The following command first runs DeNovoGUI (Novor and PepNovo+), then MSGF+, then the Postnovo training procedure with Novor, PepNovo+, and (pre-generated) DeepNovo de novo sequences validated against the MSGF+ PSMs.
+   **a.** MSGF+ can be run by Postnovo as part of the training or testing routine. The following command first runs DeNovoGUI (Novor and PepNovo+), then MSGF+, then the Postnovo training procedure with Novor, PepNovo+, and (pre-generated) DeepNovo de novo sequences validated against the MSGF+ PSMs. Note the `--qexactive` flag, as MSGF+ uses a special model for Q-Exactive instruments.
 
-   `python main.py train --mgf /path/to/training_spectra.mgf --frag_method CID --frag_resolution low --denovogui --deepnovo --ref_fasta /path/to/reference_proteins.fasta --msgf --cpus 16`
+   `python main.py train --mgf /path/to/training_spectra.mgf --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta /path/to/reference_proteins.fasta --msgf --qexactive --cpus 16`
 
-   **b.** Postnovo training and testing requires that the scan numbers in the Postnovo-formatted MGF file (see [MGF Input File Setup](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Setup)) correspond to those in the "ScanNum" column of the database search results. If database search was run on an MGF file prior to reformatting by Postnovo `format_mgf`, the scan numbers may differ. However, `format_mgf` retains the old spectrum header information in the reformatted spectrum headers, so the `--reconcile_spectrum_ids` flag can be used to reconcile this difference.
+   **b.** Postnovo training and testing requires that the scan numbers in the Postnovo-formatted MGF file (see [MGF Input File Setup](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Setup)) correspond to those in the "ScanNum" column of the database search results. If database search was run on an MGF file prior to reformatting by Postnovo `format_mgf`, the scan numbers may differ. However, the reformatted MGF file retains the old spectrum header information in the new spectrum headers, and the `--reconcile_spectrum_ids` flag can be used to reconcile this difference.
 
-   `python main.py train --mgf /path/to/training_spectra_with_new_headers.mgf --frag_method HCD --frag_resolution low --ref_fasta /path/to/reference_proteins.fasta --db_search /path/to/msgf_psms_with_old_headers.tsv --reconcile_spectrum_ids --cpus 16`
+   `python main.py train --mgf /path/to/training_spectra_with_new_headers.mgf --frag_method CID --frag_resolution low --ref_fasta /path/to/reference_proteins.fasta --db_search /path/to/msgf_psms_with_old_headers.tsv --reconcile_spectrum_ids --cpus 16`
 
-   **c.** As an alternative to running MSGF+ via Postnovo, here is an example of the standalone commands. (For HCD rather than CID fragmentation, 
+   **c.** As an alternative to running MSGF+ via Postnovo, here is an example of the standalone commands. The argument for -inst should be 2 for Q-Exactive instruments, and for other instruments, 0 for low-res MS2 spectra and 1 for high-res spectra.
 
    `java -Xmx3500M -jar /path/to/postnovo/MSGFPlus_v20190220/MSGFPlus.jar -s /path/to/training_spectra.mgf -d /path/to/reference_proteins.fasta -t 10ppm -ti -1,2 -thread 16 -m 1 -inst 1 -mod /path/to/postnovo/MSGFPlus_v20190220/MSGFPlus_Mods.txt`
 
