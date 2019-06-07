@@ -2,7 +2,7 @@
 
 1. Certain large files must be downloaded to run DeepNovo.
 
-   **a.** Postnovo runs DeepNovo in a TensorFlow Singularity container. Superuser privileges may be required to build the Singularity container image (contact your sysadmin). In Singularity versions starting with v.2.4, import and build the Docker TensorFlow image with the following command:
+   **a.** Postnovo runs DeepNovo in a TensorFlow Singularity container. Superuser privileges may be required to build the Singularity container image (contact your sysadmin). In Singularity versions starting with v.2.4, import and build the Docker TensorFlow image with the following command.
 
    `singularity build tensorflow.simg docker://tensorflow/tensorflow:latest`
 
@@ -29,7 +29,7 @@
 
    ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2016/12/PXD003868/BY_04_1.raw
 
-   **c.** Low-resolution spectra were subsampled and split into training (100,000 spectra), validation (18,000), and testing (2,000) files:
+   **c.** Low-resolution spectra were subsampled and split into training (100,000 spectra), validation (18,000), and testing (2,000) files.
 
    https://drive.google.com/open?id=1P0My9WR6L5E7VPUHGr6R48bIFxgTKOCq
 
