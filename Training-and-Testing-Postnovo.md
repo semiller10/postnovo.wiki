@@ -25,10 +25,12 @@
 
    **a.** To remove datasets from the model before retraining, delete the lines of `train_record.tsv` corresponding to the datasets, and remove the TSV files from the model directory.
 
-   **b.** Plots showing the relative importance of different features in the random forest models can be produced. Here is an example of a Postnovo training command with the `--make_plots` flag, pre-generated DeNovoGUI and 1% FDR-screened MSGF+ database search results, and a MaRaCluster file named `MaRaCluster.clusters_p2.tsv` in the directory of the MGF file.
+   **b.** Plots showing the relative importance of different features in the random forest models can be produced. Here is an example of a Postnovo training command with the `--plot_feature_importance` flag, pre-generated DeNovoGUI and 1% FDR-screened MSGF+ database search results, and a MaRaCluster file named `MaRaCluster.clusters_p2.tsv` in the directory of the MGF file.
 
-   `python main.py train --mgf /path/to/training_spectra.mgf --frag_method CID --frag_resolution low --filename training_spectra --deepnovo --ref_fasta reference_proteins.fasta --db_search msgf_psms.0.01.tsv --fdr_cutoff 1 --cpus 16 --make_plots`
+   `python main.py train --mgf /path/to/training_spectra.mgf --frag_method CID --frag_resolution low --filename training_spectra --deepnovo --ref_fasta reference_proteins.fasta --db_search msgf_psms.0.01.tsv --fdr_cutoff 1 --cpus 16 --plot_feature_importance`
 
    Two plots are produced for each model: one showing a bar for every feature, and the other simplifying the previous plot by showing a bar for each "class" of features. Feature importance is measured as the mean decrease in Gini impurity across decision trees. Error bars are one standard deviation in feature importance across decision trees.
 
-   **c.** "Leave-one-out" analyses are useful means of 
+   **c.** "Leave-one-out" trials evaluate the accuracy and generalizability of Postnovo models. Say three datasets, A, B, and C, are used to train the model. The model can instead be trained with two of the three datasets and evaluated with the third dataset that is left out. The procedure would repeated three times, leaving each of A, B, and C out. Postnovo's `test` mode is equivalent to a leave-one-out trial with only one test dataset. The following example shows how to automate leave-one-out trials with all training datasets, including the new one being added with the command. `leave_one_out` produces a number of plots in the output directory.
+
+   `python main.py train --mgf /path/to/training_spectra.mgf --frag_method CID --frag_resolution low --filename training_spectra --deepnovo --ref_fasta reference_proteins.fasta --db_search msgf_psms.0.01.tsv --fdr_cutoff 1 --cpus 16 --leave_one_out`
