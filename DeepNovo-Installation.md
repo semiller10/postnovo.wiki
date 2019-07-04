@@ -1,4 +1,4 @@
-[DeepNovo](https://github.com/nh2tran/DeepNovo) is a powerful de novo sequencing tool that can optionally (and should optimally) be used with Postnovo. DeepNovo finds sequences using neural networks in TensorFlow.
+[DeepNovo](https://github.com/nh2tran/DeepNovo) is a powerful de novo sequencing tool that can optionally (and should optimally) be used in conjunction with the default DeNovoGUI tools (Novor and PepNovo+) in Postnovo. DeepNovo finds sequences using neural networks in TensorFlow.
 
 1. Certain large files must be downloaded to run DeepNovo.
 
