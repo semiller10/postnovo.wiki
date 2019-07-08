@@ -10,4 +10,4 @@ The model score is predicted from a set of metrics. The new metrics introduced b
 
 3. Comparison of de novo sequences from different precursor spectra that represent the same peptide species. The  consistency of a sequence within a spectrum cluster is correlated with accuracy. Postnovo relies on the state-of-the-art spectrum clustering tool, [MaRaCluster](https://github.com/statisticalbiotechnology/maracluster), for this analysis.
 
-The Postnovo framework is flexible, facilitating the future addition of other tools such as [Peaks](http://www.bioinfor.com/peaks-studio/) for further improvements in de novo sequence accuracy.
+Complete training and testing capabilities allow the user to build upon the default machine learning models or create their own models with other spectra. Also, the Postnovo framework is flexible, facilitating the future addition of other tools such as [Peaks](http://www.bioinfor.com/peaks-studio/) for further improvements in de novo sequence accuracy.
