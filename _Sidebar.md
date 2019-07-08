@@ -2,7 +2,7 @@
 * [Purpose and Overview](https://github.com/semiller10/postnovo/wiki/Purpose-and-Overview)
 * [Setup](https://github.com/semiller10/postnovo/wiki/Setup)
 * [MGF Input File Formatting](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Formatting)
-* [Running DeepNovo](https://github.com/semiller10/postnovo/wiki/Running-DeepNovo)
+* [Predicting with DeepNovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-DeepNovo)
 * [Training DeepNovo](https://github.com/semiller10/postnovo/wiki/Training-DeepNovo)
 * [Training and Testing Postnovo](https://github.com/semiller10/postnovo/wiki/Training-and-Testing-Postnovo)
 * [Predicting with Postnovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-Postnovo)
