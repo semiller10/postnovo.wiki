@@ -1,4 +1,4 @@
-The de novo sequencing tools used by Postnovo require MGF input files. A specific MGF spectrum header format is needed for these tools and Postnovo. Following these steps best ensures proper formatting.
+The de novo sequencing tools used by Postnovo require MGF input files. A specific MGF spectrum header format is needed for these tools and Postnovo. Proper formatting is best ensured by following these steps.
 
 1. Use the ProteoWizard `msconvert` tool to convert the RAW file to an MGF file. Vendor file conversion only works on Windows.
 
@@ -8,7 +8,7 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    `msconvert YOUR_FILE.raw --mgf --filter "peakPicking vendor" --filter "zeroSamples removeExtra" --filter "titleMaker Run: <RunId>, Index: <Index>, Scan: <ScanNumber>"`
 
-2. Use the Postnovo `format_mgf` subcommand to make the MGF file compatible with de novo sequencing tools. In the `format_mgf` MGF output, spectrum indices and scan IDs are changed to integers from 1 to N, as non-numeric and duplicate IDs do not work with some of the tools. Information on the old IDs is preserved in the TITLE line of new MGF spectrum headers.
+2. Use the Postnovo `format_mgf` subcommand to make the MGF file compatible with de novo sequencing tools. In the MGF output of `format_mgf`, spectrum indices and scan IDs are changed to integers from 1 to N, as non-numeric and duplicate IDs do not work with some of the tools. Information on the old IDs is preserved in the TITLE line of new MGF spectrum headers.
 
    **a.** Multiple input MGF files can be merged into a single output file.
 
@@ -26,7 +26,7 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    `python main.py format_mgf --mgfs /path/to/sample.mgf --db_searches /path/to/sample1.db.tsv --out /path/to/reformatted_sample.mgf`
 
-   **e.** Here are example MSGF+ commands to produce the needed TSV file. The version of MSGF+ that can be downloaded in Postnovo is used here.
+   **e.** Here are example MSGF+ commands to produce the needed TSV file.
 
    `java -Xmx16g -jar /path/to/postnovo/MSGFPlus/MSGFPlus.jar -s /path/to/sample.mgf -d /path/to/db.fasta -t 10ppm -m 3 -ti -1,2 -tda 1 -mod /path/to/mods.txt -o /path/to/sample.db.mzid`
 
