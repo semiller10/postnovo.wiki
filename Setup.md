@@ -1,4 +1,4 @@
-1. DeepNovo is a powerful de novo sequencing tool that is recommended to be used in conjunction with the default DeNovoGUI tools (Novor and PepNovo+) in Postnovo. DeepNovo finds sequences using neural networks in TensorFlow.
+1. DeepNovo is a powerful de novo sequencing tool that is recommended to be used in conjunction with the default DeNovoGUI tools (Novor and PepNovo+) in Postnovo. DeepNovo finds sequences using neural networks in TensorFlow. The version of DeepNovo used by Postnovo was modified to return 20 rather than 1 candidate sequence prediction per spectrum.
 
    **a.** Postnovo runs DeepNovo in a Singularity container containing TensorFlow. Superuser privileges may be required to build the Singularity container image (contact your sysadmin as needed). In Singularity versions starting with v.2.4, import and build the Docker TensorFlow image with the following command.
 
