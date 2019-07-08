@@ -1,6 +1,6 @@
 * [Home](https://github.com/semiller10/postnovo/wiki)
 * [Setup](https://github.com/semiller10/postnovo/wiki/Setup)
-* [MGF Input File Setup](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Setup)
+* [MGF Input File Setup](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Formatting)
 * [Training and Running DeepNovo](https://github.com/semiller10/postnovo/wiki/Training-and-Running-DeepNovo)
 * [Training and Testing Postnovo](https://github.com/semiller10/postnovo/wiki/Training-and-Testing-Postnovo)
 * [Predicting with Postnovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-Postnovo)
