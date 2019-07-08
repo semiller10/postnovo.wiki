@@ -1,6 +1,6 @@
 Postnovo's `setup` subcommand downloads and sets up associated tools and files, including [DeNovoGUI](http://compomics.github.io/projects/denovogui.html) (which contains the de novo sequencing tools, [Novor](https://www.rapidnovor.com/download/) and [PepNovo+](http://proteomics.ucsd.edu/Software/PepNovo/)); pre-trained low- and high-resolution models for [DeepNovo](https://github.com/nh2tran/DeepNovo), the underlying training spectra, and a large file required to run DeepNovo; pre-trained low- and high-resolution Postnovo models and their underlying training spectra; and MSGF+, the default database search tool used for Postnovo and DeepNovo training and testing.
 
-1. The list of files that have not been downloaded or that have been updated is displayed with the following command.
+1. The list of files that have not been downloaded or that have been updated since last download is displayed with the following command.
 
    `python main.py setup --check_updates`
 
