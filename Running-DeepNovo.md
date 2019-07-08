@@ -4,7 +4,7 @@ It can take a few minutes for the DeepNovo processes at each fragment mass toler
 
 1. Here is an example of prediction on a single machine at every fragment mass tolerance used for high-resolution data by Postnovo (0.01, 0.03, 0.05, 0.1, 0.5 Da).
 
-   `nohup python main.py predict_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/sample.mgf --frag_resolution high &`
+   `python main.py predict_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/sample.mgf --frag_resolution high &`
 
 2. Here is an example of prediction at two of the five high-resolution parameterizations.
 
