@@ -14,7 +14,7 @@ It can take a few minutes for the DeepNovo processes to start at each fragment m
 
 3.  Here is an example of training on a compute cluster via Slurm. The jobs run on nodes (of the partition, "bigmem"), each job using 16 CPUs and a maximum of 48 GB of memory for up to 36 hours.
 
-   `python main.py train_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/training_spectra.mgf --frag_resolution high --slurm --partition bigmem --cpu 16 --mem 48 --time_limit 36`
+    `python main.py train_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/training_spectra.mgf --frag_resolution high --slurm --partition bigmem --cpu 16 --mem 48 --time_limit 36`
 
 4. The memory requirements of DeepNovo training vary significantly by parameterization, with 0.01 Da requiring ~48 GB, 0.03 and 0.05 Da requiring ~32 GB, and >0.05 Da requiring ~16 GB. Accordingly, it may be convenient to split training between multiple nodes with different memory limits.
 
