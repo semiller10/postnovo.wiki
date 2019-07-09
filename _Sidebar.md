@@ -8,3 +8,4 @@
 * [Training and Testing Postnovo](https://github.com/semiller10/postnovo/wiki/Training-and-Testing-Postnovo)
 * [Predicting with Postnovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-Postnovo)
 * [Training Postnovo](https://github.com/semiller10/postnovo/wiki/Training-Postnovo)
+* [Comparing Predictions to Sequence Database](https://github.com/semiller10/postnovo/wiki/Comparing-Predictions-to-Sequence-Database)
