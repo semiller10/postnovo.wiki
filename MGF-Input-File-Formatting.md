@@ -22,7 +22,7 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    `python main.py format_mgf --mgfs /path/to/sample.mgf --remove_low_mass 0 --out /path/to/reformatted_sample.mgf`
 
-   **d.** Training DeepNovo with one's own datasets requires a "correct" (FDR-controlled) peptide sequence for each spectrum. `format_mgf` can use MSGF+ TSV-formatted database search results to create MGF files properly formatted for DeepNovo training. See the help output from `format_mgf` for details on recognized tabular input.
+   **d.** Training DeepNovo with one's own datasets requires a "correct" (FDR-controlled) peptide sequence for each spectrum. `format_mgf` can use MSGF+ TSV-formatted database search results to create MGF files properly formatted for DeepNovo training.
 
    `python main.py format_mgf --mgfs /path/to/sample.mgf --db_searches /path/to/sample1.db.tsv --out /path/to/reformatted_sample.mgf`
 
