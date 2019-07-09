@@ -1,16 +1,18 @@
 Postnovo de novo sequence prediction is performed by the `predict` subcommand. Two files are always required as input: a [properly formatted MGF file](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Formatting) and a [MaRaCluster output file](https://github.com/semiller10/postnovo/wiki/Running-MaRaCluster), "MaRaCluster.clusters_p2.tsv". `--frag_method` ("CID" or "HCD") and `--frag_resolution` ("low" or "high") are always required.
 
+[Novor](https://www.rapidnovor.com/download/) and [PepNovo+](http://proteomics.ucsd.edu/Software/PepNovo/) results are needed for Postnovo, and can be generated as part of the Postnovo command via [DeNovoGUI](http://compomics.github.io/projects/denovogui.html). [DeepNovo](https://github.com/nh2tran/DeepNovo) results are optional but recommended, and should first be generated with the [`predict_deepnovo` subcommand](https://github.com/semiller10/postnovo/wiki/Predicting-with-DeepNovo).
+
 By default, Postnovo writes a results file, "best_predictions.csv", to the directory of the MGF input file, and reports sequences at least 7 amino acids long (the minimum prediction length supported by Postnovo).
 
-1. The following command runs a low-resolution dataset in [Novor](https://www.rapidnovor.com/download/) and [PepNovo+](http://proteomics.ucsd.edu/Software/PepNovo/) (via [DeNovoGUI](http://compomics.github.io/projects/denovogui.html)) and uses the results in Postnovo. A file named "MaRaCluster.clusters_p2.tsv" is assumed to be in the directory of the MGF file, as a `--clusters` argument is not given. Postnovo is highly parallelized, so the number of cores is increased from the default of 1 to the 32 available on the server.
+1. Novor and PepNovo+ de novo sequences are generated from low-resolution spectra as part of the following command. A file named "MaRaCluster.clusters_p2.tsv" is assumed to be in the directory of the MGF file, as a `--clusters` argument is not given. Postnovo is highly parallelized, so the number of cores is increased from the default of 1 to the 32 available on the server.
  
    `python main.py --mgf /path/to/spectra.mgf --frag_method CID --frag_resolution low --denovogui --cpus 32`
 
-2. The following command is similar to the last, but [DeepNovo](https://github.com/nh2tran/DeepNovo) files that had been [generated with `predict_deepnovo`](https://github.com/semiller10/postnovo/wiki/Predicting-with-DeepNovo) are also used as input. These files should be in the directory of the MGF file, and should share a prefix with that file (in this example, "spectra.mgf" => "spectra.0.01.tsv", "spectra.0.03.tsv", etc.).
+2. The following command is similar to the last, but DeepNovo files that had been generated with `predict_deepnovo` are also used as input. These files should be in the directory of the MGF file, and should share a prefix with that file (i.e., "spectra.mgf" => "spectra.0.01.tsv", "spectra.0.03.tsv", etc.).
 
    `python main.py --mgf /path/to/spectra.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --frag_method HCD --frag_resolution high --denovogui --deepnovo --cpus 32`
 
-3. If the Novor and PepNovo+ output files already exist, they should be like the DeepNovo files and be located in the directory of the MGF file, sharing a prefix with that file (in this example, "spectra.mgf" => "spectra.0.01.novor.csv", "spectra.0.01.mgf.out", "spectra.0.03.novor.csv", "spectra.0.03.mgf.out", etc.). Use this prefix as the `--filename` argument to indicate the files are provided.
+3. If the Novor and PepNovo+ output files already exist, they should be like the DeepNovo files and be located in the directory of the MGF file, sharing a prefix with that file (i.e., "spectra.mgf" => "spectra.0.01.novor.csv", "spectra.0.01.mgf.out", "spectra.0.03.novor.csv", "spectra.0.03.mgf.out", etc.). Use this prefix as the `--filename` argument to indicate the files are provided.
 
    `python main.py --mgf /path/to/spectra.mgf --frag_method HCD --frag_resolution high --filename spectra --deepnovo --cpus 32`
 
