@@ -4,5 +4,6 @@
 * [MGF Input File Formatting](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Formatting)
 * [Predicting with DeepNovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-DeepNovo)
 * [Training DeepNovo](https://github.com/semiller10/postnovo/wiki/Training-DeepNovo)
+* [Running MaRaCluster](https://github.com/semiller10/postnovo/wiki/Running-MaRaCluster)
 * [Training and Testing Postnovo](https://github.com/semiller10/postnovo/wiki/Training-and-Testing-Postnovo)
 * [Predicting with Postnovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-Postnovo)
