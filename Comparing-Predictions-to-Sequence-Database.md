@@ -4,7 +4,7 @@ In Postnovo `test` mode, such sequences are identified in the output file, "best
 
 The empirical result is supported by a back-of-the-envelope calculation. Assume the probability of any amino acid occurring is 0.05; a random distribution of amino acids in sequences; and a proteome of 20,000 proteins of 500 amino acids in average length (similar to the H. sapiens canonical proteome). The probability that a given sequence of 7 amino acids does not occur by chance is about:
 
-(1 - 0.05^7)^(20000 * 500) = (1 - 8 * 10^-10)^(10^7) = 1 - (8 * 10^-10 * 10^7) (by binomial approximation) = 0.992
+`(1 - 0.05^7)^(20000 * 500) = (1 - 8 * 10^-10)^(10^7) = 1 - (8 * 10^-10 * 10^7) (by binomial approximation) = 0.992`
 
 The probability would be ~0.9992 for a sequence of 8 amino acids and 0.99992 for a sequence of 9 amino acids. Given 50,000 spectra with de novo sequence predictions, 10,000 of which have matching de novo and database search PSMs, then 320 of the remaining 40,000 de novo sequences (assuming all are of length 7) would be expected to match the reference fasta by chance -- about 3% the number of de novo sequences "verified" by database search would be false positives from reference fasta matching. If these false positive sequences were used in Postnovo training, this level could introduce an unacceptably high rate of error in the machine learning models. A minimum length of 9, on the other hand, would produce only 3 false positive sequences out of 40,000 in the example (0.03%).
 
