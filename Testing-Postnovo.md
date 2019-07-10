@@ -1,0 +1,5 @@
+The Postnovo `test` subcommand tests the algorithm's predictive models. Testing requires that de novo sequence predictions are cross-validated against FDR-controlled peptide-spectrum matches (PSMs). Postnovo recognizes FDR-controlled results in the TSV format produced by [MSGF+](https://github.com/MSGFPlus/msgfplus) database search. Postnovo `test` can run MSGF+, which should first be downloaded by [Postnovo `setup`](https://github.com/semiller10/postnovo/wiki/Setup). MSGF+ should be run with the MGF file produced by [Postnovo `format_mgf`](https://github.com/semiller10/postnovo/wiki/MGF-Input-File-Formatting).
+
+Testing produces precision-recall and precision-yield plots that show model accuracy. The definitions of precision and recall are not entirely straightforward, and recall can be defined in terms of discrete sequences recovered or sequence length recovered. Therefore, three methods are used to calculate classification statistics, which can best be explained by the following diagrams.
+
+![Classification Statistics Diagram 1](https://semiller10.github.io/images/Postnovo_Wiki/classification_statistics_diagrams_1.tif)
