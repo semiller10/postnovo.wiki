@@ -6,6 +6,8 @@ The `--test_plots` option produces precision-recall and precision-yield plots th
 
    `python main.py test --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method CID --frag_resolution low --denovogui --deepnovo --ref_fasta reference_proteins.fasta --msgf --test_plots --cpus 32`
 
+2. The `leave_one_out` option of the [Postnovo `train` subcommand](https://github.com/semiller10/postnovo/wiki/Training-Postnovo) does thorough model testing, but produces different plots showing true vs. predicted accuracy of predictions.
+
 ![Classification Statistics Diagram 1](https://semiller10.github.io/images/Postnovo_Wiki/classification_statistics_diagrams_1.png)
 
 ![Classification Statistics Diagram 2](https://semiller10.github.io/images/Postnovo_Wiki/classification_statistics_diagrams_2.png)
