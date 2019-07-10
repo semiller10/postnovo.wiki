@@ -26,6 +26,6 @@ Training requires that de novo sequence predictions are cross-validated against 
 
    `python main.py train --out /path/to/output_dir/ --frag_resolution high --retrain --plot_feature_importance --cpus 32`
 
-6. Due to the modularity of datasets in Postnovo training, leave-one-out trials can be automated. Leave-one-out trials reserve one training dataset for testing and train with the remaining datasets; this is repeated for each training dataset. This tests the robustness of the model to incremental changes in the training data. Plots are made of true vs. predicted accuracy, containing curves for each of the trials.
+6. Due to the modularity of datasets in Postnovo training, leave-one-out trials can be automated. Leave-one-out trials reserve one training dataset for testing and train with the remaining datasets; the process is repeated for each training dataset. Leave-one-out trials evaluate the accuracy and generalizability of the model by making incremental changes in the training data. This option makes plots of true vs. predicted accuracy of predictions.
 
    `python main.py train --out /path/to/output_dir/ --frag_resolution high --retrain --leave_one_out --plot_feature_importance --cpus 32`
