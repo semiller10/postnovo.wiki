@@ -5,7 +5,7 @@
 * [Predicting with DeepNovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-DeepNovo)
 * [Training DeepNovo](https://github.com/semiller10/postnovo/wiki/Training-DeepNovo)
 * [Running MaRaCluster](https://github.com/semiller10/postnovo/wiki/Running-MaRaCluster)
-* [Training and Testing Postnovo](https://github.com/semiller10/postnovo/wiki/Training-and-Testing-Postnovo)
 * [Predicting with Postnovo](https://github.com/semiller10/postnovo/wiki/Predicting-with-Postnovo)
 * [Training Postnovo](https://github.com/semiller10/postnovo/wiki/Training-Postnovo)
+* [Testing Postnovo](https://github.com/semiller10/postnovo/wiki/Testing-Postnovo)
 * [Comparing Predictions to Sequence Database](https://github.com/semiller10/postnovo/wiki/Comparing-Predictions-to-Sequence-Database)
