@@ -1,6 +1,6 @@
-1. DeepNovo is a powerful de novo sequencing tool that is recommended to be used in conjunction with the default DeNovoGUI tools (Novor and PepNovo+) in Postnovo. DeepNovo finds sequences using neural networks in TensorFlow. The version of DeepNovo used by Postnovo was modified to return 20 rather than 1 candidate sequence prediction per spectrum.
+1. [DeepNovo](https://github.com/nh2tran/DeepNovo) is a powerful de novo sequencing tool that is recommended to be used in conjunction with the default [DeNovoGUI](http://compomics.github.io/projects/denovogui.html) tools ([Novor](https://www.rapidnovor.com/download/) and [PepNovo+](http://proteomics.ucsd.edu/Software/PepNovo/)) in Postnovo. DeepNovo finds sequences using neural networks in TensorFlow. The version of DeepNovo used by Postnovo was modified to return 20 rather than 1 candidate sequence prediction per spectrum.
 
-   **a.** Postnovo runs DeepNovo in a Singularity container containing TensorFlow. Superuser privileges may be required to build the Singularity container image (contact your sysadmin as needed). In Singularity versions starting with v.2.4, import and build the Docker TensorFlow image with the following command.
+   **a.** Postnovo runs DeepNovo in a [Singularity](https://sylabs.io/docs/) container containing [TensorFlow](https://www.tensorflow.org/). Superuser privileges may be required to build the Singularity container image (contact your sysadmin as needed). In Singularity versions starting with v.2.4, import and build the [Docker](https://www.docker.com/) TensorFlow image with the following command.
 
    `singularity build tensorflow.simg docker://tensorflow/tensorflow:latest`
 
@@ -12,15 +12,15 @@
 
    `python main.py setup --deepnovo_low --deepnovo_high --container /path/to/tensorflow.simg`
 
-2. Postnovo's `setup` subcommand downloads and sets up associated tools and large files, including [DeNovoGUI](http://compomics.github.io/projects/denovogui.html) (which contains the de novo sequencing tools, [Novor](https://www.rapidnovor.com/download/) and [PepNovo+](http://proteomics.ucsd.edu/Software/PepNovo/)); pre-trained low- and high-resolution models for [DeepNovo](https://github.com/nh2tran/DeepNovo), the underlying training spectra, and a large file required to run DeepNovo; pre-trained low- and high-resolution Postnovo models and their underlying training spectra; and MSGF+, the default database search tool used for Postnovo and DeepNovo training and testing.
+2. Postnovo's `setup` subcommand downloads and sets up associated tools and large files, including DeNovoGUI (which contains the de novo sequencing tools, Novor and PepNovo+); pre-trained low- and high-resolution models for DeepNovo and a large file required to run DeepNovo; the underlying training spectra of DeepNovo models; pre-trained low- and high-resolution Postnovo models and their feature data; the underlying training spectra of Postnovo models; and MSGF+, the default database search tool used for Postnovo and DeepNovo training and testing.
 
-   **a.** The list of files that have been updated since last download or that have not been downloaded at all is displayed with the following command.
+   **a.** The list of files that have been updated since the user's last download or that have not been downloaded at all is displayed with the following command.
 
    `python main.py setup --check_updates`
 
    **b.** Here are some `setup` examples.
 
-   Download and set up DeNovoGUI, MSGF+, the DeepNovo low- and high-resolution models, and the Postnovo low- and high-resolution models.
+   Download and set up DeNovoGUI; MSGF+; the DeepNovo low- and high-resolution models; and the Postnovo low- and high-resolution models.
 
    `python main.py setup --denovogui --msgf --deepnovo_low --deepnovo_high --container /path/to/singularity.simg --postnovo_low --postnovo_high`
 
@@ -31,7 +31,7 @@
 3. Here is documentation of the spectra used to train the default DeepNovo and Postnovo models.
 
    **a.** DeepNovo training spectra were randomly subsampled from the yeast datasets (low-resolution [file](https://chorusproject.org/anonymous/download/experiment/-8823069691100997209
-) from [Hebert et al.](https://www.mcponline.org/content/13/1/339) and high-resolution [project PXD003868](https://www.ebi.ac.uk/pride/archive/projects/PXD003868) file BY_04_1) employed in the [DeepNovo paper](https://www.pnas.org/content/pnas/suppl/2017/07/17/1705691114.DCSupplemental/pnas.201705691SI.pdf), in line with how models were trained in the study. Low-resolution spectra were subsampled and split into training (100,000 spectra), validation (18,000), and testing (2,000) files. High-resolution spectra were subsampled and split into training (40,000 spectra), validation (9,000), and testing (1,000) files. Fewer high- than low-resolution spectra were sampled to ensure that training didn't take too long. Peptide sequences were assigned to spectra using MSGF+ (1% FDR). Although the deamidation of N and Q were allowed in the database search, as in the study, spectra assigned peptide sequences with these PTMs were excluded from the DeepNovo training data, as other de novo programs used by Postnovo only allow the standard C and M PTMs.
+) from [Hebert et al.](https://www.mcponline.org/content/13/1/339) and high-resolution [project PXD003868](https://www.ebi.ac.uk/pride/archive/projects/PXD003868) file BY_04_1) employed in the [DeepNovo paper](https://www.pnas.org/content/pnas/suppl/2017/07/17/1705691114.DCSupplemental/pnas.201705691SI.pdf), in line with how models were trained in that study. Low-resolution spectra were subsampled and split into training (100,000 spectra), validation (18,000), and testing (2,000) files. High-resolution spectra were subsampled and split into training (40,000 spectra), validation (9,000), and testing (1,000) files. Fewer high- than low-resolution spectra were sampled to ensure that training didn't take too long. Peptide sequences were assigned to spectra using MSGF+ (1% FDR). Although the deamidation of N and Q were allowed in the database search, as in the study, spectra assigned peptide sequences with these PTMs were excluded from the DeepNovo training data, as Postnovo currently only allows the standard C and M PTMs.
 
    **b.** Postnovo models were constructed from multiple datasets. Peptide sequences were assigned to spectra using MSGF+ (1% FDR), with standard C and M PTMs.
 
