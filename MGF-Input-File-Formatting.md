@@ -1,10 +1,10 @@
 The de novo sequencing tools used by Postnovo require MGF input files. A specific MGF spectrum header format is needed for these tools and Postnovo. Proper formatting is best ensured by following these steps.
 
-1. Use the ProteoWizard `msconvert` tool to convert the RAW file to an MGF file. Vendor file conversion only works on Windows.
+1. Use the [ProteoWizard](http://proteowizard.sourceforge.net/) `msconvert` tool to convert the RAW file to an MGF file. Vendor file conversion only works on Windows.
 
    `msconvert YOUR_FILE.raw --mgf --filter "titleMaker Run: <RunId>, Index: <Index>, Scan: <ScanNumber>"`
 
-   For peak picking and removal of zero intensity peaks, add additional filters.
+   For peak picking and removal of zero intensity peaks, additional filters are needed.
 
    `msconvert YOUR_FILE.raw --mgf --filter "peakPicking vendor" --filter "zeroSamples removeExtra" --filter "titleMaker Run: <RunId>, Index: <Index>, Scan: <ScanNumber>"`
 
@@ -18,11 +18,11 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --subsample 10000 --out /path/to/reformatted_samples.mgf`
 
-   **c.** By default, atypical spectra with a very low precursor mass (below 200 Da) are removed to avoid problems with Novor. This cutoff can be changed; to retain all spectra regardless of precursor mass, use a value of 0:
+   **c.** By default, atypical spectra with a very low precursor mass (below 200 Da) are removed to avoid problems with [Novor](https://www.rapidnovor.com/download/). This cutoff can be changed; to retain all spectra regardless of precursor mass, use a value of 0:
 
    `python main.py format_mgf --mgfs /path/to/sample.mgf --remove_low_mass 0 --out /path/to/reformatted_sample.mgf`
 
-   **d.** Training DeepNovo with one's own datasets requires a "correct" (FDR-controlled) peptide sequence for each spectrum. `format_mgf` can use MSGF+ TSV-formatted database search results to create MGF files properly formatted for DeepNovo training.
+   **d.** Training [DeepNovo](https://github.com/nh2tran/DeepNovo) with one's own datasets requires a "correct" (FDR-controlled) peptide sequence for each spectrum. `format_mgf` can use [MSGF+](https://github.com/MSGFPlus/msgfplus) TSV-formatted database search results to create MGF files properly formatted for DeepNovo training.
 
    `python main.py format_mgf --mgfs /path/to/sample.mgf --db_searches /path/to/sample1.db.tsv --out /path/to/reformatted_sample.mgf`
 
