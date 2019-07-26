@@ -2,7 +2,7 @@
 
 It can take a few minutes for the DeepNovo processes to start at each fragment mass tolerance parameterization. The Postnovo command can be run in the background (with " &" at the end of the command), and upon logging out of the server, this will not cause the spawned DeepNovo processes to exit.
 
-1. Here is an example of prediction on a single machine at every fragment mass tolerance used for high-resolution data by Postnovo (0.01, 0.03, 0.05, 0.1, 0.5 Da).
+1. Here is an example of prediction on a single machine at each fragment mass tolerance used for high-resolution data by Postnovo (0.01, 0.03, 0.05, 0.1, 0.5 Da).
 
    `python main.py predict_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/sample.mgf --frag_resolution high &`
 
