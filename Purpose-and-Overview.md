@@ -2,9 +2,9 @@ Post-processing tools such as [Percolator](https://github.com/percolator/percola
 
 Postnovo considers the set of de novo sequence candidates for each spectrum (1 from [Novor](https://www.rapidnovor.com/download/), 20 from [PepNovo+](http://proteomics.ucsd.edu/Software/PepNovo/), 20 from a modified version of [DeepNovo](https://github.com/nh2tran/DeepNovo)), not just the top prediction. Sequence candidates from each tool are compared using a new, highly efficient algorithm to find consensus sequences (longest and top-ranking common subsequences between tools), which tend to be more accurate than predictions from a single tool. Consensus sequences from each combination of tools plus top predictions are fed into the Postnovo predictive models (1 model for each tool and combination of tools; 7 total for 3 tools), and the reported sequence is selected by score, or estimated posterior probability of sequence correctness.
 
-The score of a sequence candidate is predicted from a set of metrics. The new metrics introduced by Postnovo are key to the increase in predictive power, in addition to the selection of consensus sequences. The metrics fall into three groups.
+The score of a sequence candidate is predicted from a set of metrics. In addition to the selection of consensus sequences, the new metrics introduced by Postnovo are key to the increase in predictive power. The metrics fall into three groups.
 
-1. Identification of potential sequence errors, which are largely mono-/dipeptide and di-/dipeptide substitutional errors that are common in de novo sequencing largely due to missing and low-intensity fragment peaks.
+1. Identification of potential sequence errors, which are largely mono-/dipeptide and di-/dipeptide substitutional errors that are common in de novo sequencing largely due to missing and low-intensity fragment peaks (more detail on errors in Muth and Renard's [paper](https://academic.oup.com/bib/article-abstract/19/5/954/3076504)).
 
 2. Comparison of de novo sequences generated at different fragment mass tolerances. The critical observation was that sequences that are resilient to reparameterization are more likely to be correct than sequences sensitive to reparameterization.
 
