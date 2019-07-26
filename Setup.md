@@ -12,7 +12,7 @@
 
    `python main.py setup --deepnovo_low --deepnovo_high --container /path/to/tensorflow.simg`
 
-2. Postnovo's `setup` subcommand downloads and sets up associated tools and large files, including DeNovoGUI (which contains the de novo sequencing tools, Novor and PepNovo+); pre-trained low- and high-resolution models for DeepNovo and a large file required to run DeepNovo; the underlying training spectra of DeepNovo models; pre-trained low- and high-resolution Postnovo models and their feature data; the underlying training spectra of Postnovo models; and [MSGF+](https://github.com/MSGFPlus/msgfplus), the default database search tool used for Postnovo and DeepNovo training and testing.
+2. Postnovo's `setup` subcommand is used to download and set up associated tools and large files, including DeNovoGUI (which contains the de novo sequencing tools, Novor and PepNovo+); pre-trained low- and high-resolution models for DeepNovo and a large file required to run DeepNovo; the underlying training spectra of DeepNovo models; pre-trained low- and high-resolution Postnovo models and their feature data; the underlying training spectra of Postnovo models; and [MSGF+](https://github.com/MSGFPlus/msgfplus), the default database search tool used for Postnovo and DeepNovo training and testing.
 
    **a.** The list of files that have been updated since the user's last download or that have not been downloaded at all is displayed with the following command.
 
