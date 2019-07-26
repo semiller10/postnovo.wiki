@@ -1,4 +1,4 @@
-[DeepNovo](https://github.com/nh2tran/DeepNovo) de novo sequence prediction can be performed via the Postnovo `predict_deepnovo` subcommand. DeepNovo is automatically run multiple times with different fragment mass tolerance parameterizations. Postnovo can distribute these processes via Slurm on a compute cluster.
+[DeepNovo](https://github.com/nh2tran/DeepNovo) de novo sequence prediction can be performed via the Postnovo `predict_deepnovo` subcommand. DeepNovo is automatically run multiple times with different fragment mass tolerance parameterizations. Postnovo can distribute these processes via [Slurm](https://slurm.schedmd.com/overview.html) on a compute cluster.
 
 It can take a few minutes for the DeepNovo processes to start at each fragment mass tolerance parameterization. The Postnovo command can be run in the background (with " &" at the end of the command), and upon logging out of the server, this will not cause the spawned DeepNovo processes to exit.
 
