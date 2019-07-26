@@ -18,7 +18,7 @@ The de novo sequencing tools used by Postnovo require MGF input files. A specifi
 
    `python main.py format_mgf --mgfs /path/to/sample1.mgf /path/to/sample2.mgf --subsample 10000 --out /path/to/reformatted_samples.mgf`
 
-   **c.** By default, atypical spectra with a very low precursor mass (below 200 Da) are removed to avoid problems with [Novor](https://www.rapidnovor.com/download/). This cutoff can be changed; to retain all spectra regardless of precursor mass, use a value of 0:
+   **c.** By default, atypical spectra with a very low precursor mass (below 200 Da) are removed to avoid problems with [Novor](https://www.rapidnovor.com/download/). This cutoff can be changed; to retain all spectra regardless of precursor mass, use a value of 0.
 
    `python main.py format_mgf --mgfs /path/to/sample.mgf --remove_low_mass 0 --out /path/to/reformatted_sample.mgf`
 
