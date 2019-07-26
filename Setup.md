@@ -24,7 +24,7 @@
 
    `python main.py setup --denovogui --msgf --deepnovo_low --deepnovo_high --container /path/to/singularity.simg --postnovo_low --postnovo_high`
 
-   Download the MGF files of spectra used to train the DeepNovo low- and high-resolution models and the Postnovo low- and high-resolution models. The MGF files are placed in the `postnovo/DeepNovo`, `postnovo/train/low`, and `postnovo/train/high` directories.
+   Download the MGF files of spectra used to train the DeepNovo low- and high-resolution models and the Postnovo low- and high-resolution models. The MGF files are placed in the directories, `postnovo/DeepNovo/`, `postnovo/train/low/`, and `postnovo/train/high/`.
 
    `python main.py setup --deepnovo_low_spectra --deepnovo_high_spectra --postnovo_low_spectra --postnovo_high_spectra`
 
