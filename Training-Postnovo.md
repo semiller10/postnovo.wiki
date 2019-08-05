@@ -8,15 +8,15 @@ Training requires that de novo sequence predictions are cross-validated against 
 
 2. This command is the same as the previous one, except that MSGF+ database search results have already been generated.
 
-   `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta --ref_fasta reference_proteins.fasta --db_search dataset1.reference_proteins.0.01.tsv --cpus 32`
+   `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --db_search dataset1.reference_proteins.0.01.tsv --cpus 32`
 
 3. Since the model is trained with a collection of distinct datasets, and each dataset is added with a discrete `train` command, when multiple datasets are added to a model, it is more efficient to generate the training features from each dataset without retraining the model with all datasets each time. This is accomplished with the flag, `--stop_before_training`. The following example adds three new datasets and trains the model after generating the training features, stored as TSV files in postnovo/train.
 
-   `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta --ref_fasta reference_proteins.fasta --msgf --qexactive --stop_before_training --cpus 32`
+   `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --msgf --qexactive --stop_before_training --cpus 32`
 
-   `python main.py train --mgf /path/to/dataset2.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta --ref_fasta reference_proteins.fasta --msgf --qexactive --stop_before_training --cpus 32`
+   `python main.py train --mgf /path/to/dataset2.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --msgf --qexactive --stop_before_training --cpus 32`
 
-   `python main.py train --mgf /path/to/dataset3.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta --ref_fasta reference_proteins.fasta --msgf --qexactive --cpus 32`
+   `python main.py train --mgf /path/to/dataset3.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --msgf --qexactive --cpus 32`
 
 4. To remove datasets from a model, delete the lines for the datasets from the file, "train_record.tsv", in the low- or high-resolution training directory, "postnovo/train/low" or "postnovo/train/high". Also remove the corresponding TSV files from the directory. Then run the `train` command with the `--retrain` option. Retraining can also be performed without changing the set of training datasets for the purpose of generating additional information, as shown in subsequent examples.
 
