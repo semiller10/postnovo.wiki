@@ -10,4 +10,4 @@ The `--test_plots` option produces precision-recall and precision-yield plots th
 
 ![Classification Statistics Diagram 1](https://semiller10.github.io/images/Postnovo_Wiki/classification_statistics_diagrams_1.png)
 
-![Classification Statistics Diagram 2](https://semiller10.github.io/images/Postnovo_Wiki/classification_statistics_diagrams_2.png)
+![Classification Statistics Diagram 2](https://semiller10.github.io/images/Postnovo_Wiki/classification_statistics_diagrams_1.png)
