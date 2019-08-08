@@ -6,9 +6,9 @@ Training requires that de novo sequence predictions are cross-validated against 
 
    `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --msgf --qexactive --cpus 32`
 
-2. This command is the same as the previous one, except that MSGF+ database search results have already been generated, so `--msgf` and the associated options, `--precursor_mass_tol` and `--qexactive`, are no longer needed.
+2. This command is the same as the previous one, except that MSGF+ database search results have already been generated, so `--msgf` and the associated options, `--qexactive`, are no longer needed.
 
-   `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --db_search dataset1.reference_proteins.0.01.tsv --cpus 32`
+   `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --db_search dataset1.reference_proteins.0.01.tsv --cpus 32`
 
 3. Since the model is trained with a collection of distinct datasets, and each dataset is added with a discrete `train` command, when multiple datasets are added to a model, it is more efficient to generate the training features from each dataset without retraining the model with all datasets each time. This is accomplished with the flag, `--stop_before_training`. The following example adds three new datasets and trains the model after generating the training features, stored as TSV files in postnovo/train.
 
