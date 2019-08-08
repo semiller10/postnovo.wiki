@@ -6,7 +6,7 @@ Training requires that de novo sequence predictions are cross-validated against 
 
    `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --precursor_mass_tol 20 --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --msgf --qexactive --cpus 32`
 
-2. This command is the same as the previous one, except that MSGF+ database search results have already been generated.
+2. This command is the same as the previous one, except that MSGF+ database search results have already been generated, so `--msgf` and the associated options, `--precursor_mass_tol` and `--qexactive`, are no longer needed.
 
    `python main.py train --mgf /path/to/dataset1.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --frag_method HCD --frag_resolution high --denovogui --deepnovo --ref_fasta reference_proteins.fasta --db_search dataset1.reference_proteins.0.01.tsv --cpus 32`
 
