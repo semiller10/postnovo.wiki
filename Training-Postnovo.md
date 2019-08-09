@@ -20,12 +20,12 @@ Training requires that de novo sequence predictions are cross-validated against 
 
 4. To remove datasets from a model, delete the lines for the datasets from the file, "train_record.tsv", in the low- or high-resolution training directory, "postnovo/train/low" or "postnovo/train/high". Also remove the corresponding TSV files from the directory. Then run the `train` command with the `--retrain` option. Retraining can also be performed without changing the set of training datasets for the purpose of generating additional information, as shown in subsequent examples.
 
-   `python main.py train --frag_resolution high --retrain --cpus 32`
+   `python main.py train --frag_resolution high --deepnovo --retrain --cpus 32`
 
 5. The `--plot_feature_importance` option can produce plots of the relative importances of different features in the random forest models. In the following example, plots are written to the specified output directory. Two plots are produced for each model: one showing a bar for each feature, and the other consolidating the numerous bars in the previous plot into bars for each "class" of feature. Feature importance is measured as the mean decrease in Gini impurity across decision trees. The error shown on each bar is equal to one standard deviation in feature importance across decision trees.
 
-   `python main.py train --out /path/to/output_dir/ --frag_resolution high --retrain --plot_feature_importance --cpus 32`
+   `python main.py train --out /path/to/output_dir/ --frag_resolution high --deepnovo --retrain --plot_feature_importance --cpus 32`
 
 6. Due to the modularity of datasets in Postnovo training, leave-one-out trials can be automated. Leave-one-out trials reserve one training dataset for testing and train with the remaining datasets; the process is repeated for each training dataset. Leave-one-out trials evaluate the accuracy and generalizability of the model by making incremental changes in the training data. This option makes plots of true vs. predicted accuracy of predictions.
 
-   `python main.py train --out /path/to/output_dir/ --frag_resolution high --retrain --leave_one_out --plot_feature_importance --cpus 32`
+   `python main.py train --out /path/to/output_dir/ --frag_resolution high --deepnovo --retrain --leave_one_out --plot_feature_importance --cpus 32`
