@@ -6,9 +6,9 @@ It can take a few minutes for the DeepNovo processes to start at each fragment m
 
    `python main.py predict_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/sample.mgf --frag_resolution high &`
 
-2. Here is an example of prediction at two of the five high-resolution parameterizations. Training at specific parameterizations can be useful if some of the jobs for the whole set of parameterizations failed, say, by running out of memory at the lowest fragment mass tolerances.
+2. Here is an example of prediction at two of the five high-resolution parameterizations. Training at specific parameterizations can be useful if some of the jobs for the whole set of parameterizations failed, say, by running out of memory.
 
-   `python main.py predict_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/sample.mgf --frag_resolution high --frag_mass_tols 0.01 0.03`
+   `python main.py predict_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/sample.mgf --frag_resolution high --frag_mass_tols 0.1 0.5`
 
 3. Here is an example of prediction on a compute cluster via Slurm. The jobs run on nodes of a partition called "smallmem", each job using 16 CPUs and a maximum of 20 GB of memory for up to 36 hours. A maximum of ~16 GB is required, with the least memory needed for the highest fragment mass tolerance.
 
