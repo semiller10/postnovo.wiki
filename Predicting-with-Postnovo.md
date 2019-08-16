@@ -8,7 +8,7 @@ By default, Postnovo writes a results file, "best_predictions.csv", to the direc
  
    `python main.py --mgf /path/to/spectra.mgf --frag_method CID --frag_resolution low --denovogui --cpus 32`
 
-2. The following command is similar to the last, but DeepNovo files that had been generated with `predict_deepnovo` are also used as input. These files should be in the directory of the MGF file, and should share a prefix with that file (i.e., "spectra.mgf" => "spectra.0.01.tsv", "spectra.0.03.tsv", etc.).
+2. The following command is similar to the last, but DeepNovo files that had been generated with `predict_deepnovo` are also used as input. These files should be in the directory of the MGF file, and should share a prefix with that file (i.e., "spectra.mgf" => "spectra.0.01.tsv", "spectra.0.03.tsv", etc.). The path to the MaRaCluster file is also given explicitly.
 
    `python main.py --mgf /path/to/spectra.mgf --clusters /path/to/MaRaCluster.clusters_p2.tsv --frag_method HCD --frag_resolution high --denovogui --deepnovo --cpus 32`
 
