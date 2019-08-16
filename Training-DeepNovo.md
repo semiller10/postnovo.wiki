@@ -8,7 +8,7 @@ It can take a few minutes for the DeepNovo processes to start at each fragment m
 
    `python main.py train_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/spectra.mgf --frag_resolution low --cpus 32`
 
-2. Here is an example of training at 2 of the 6 low-resolution parameterizations.
+2. Here is an example of training at two of the six low-resolution parameterizations. Training at specific parameterizations can be useful if some of the jobs for the whole set of parameterizations failed, say, by running out of memory.
 
    `python main.py train_deepnovo --container /path/to/tensorflow.simg --mgf /path/to/training_spectra.mgf --frag_resolution low --frag_mass_tols 0.2 0.6 --cpus 32`
 
