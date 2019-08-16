@@ -4,7 +4,7 @@ Postnovo de novo sequence prediction is performed by the `predict` subcommand. T
 
 By default, Postnovo writes a results file, "best_predictions.csv", to the directory of the MGF input file, and reports sequences at least 7 amino acids long (the minimum prediction length supported by Postnovo).
 
-1. As part of the following command, Novor and PepNovo+ de novo sequences are generated from low-resolution spectra. A file named "MaRaCluster.clusters_p2.tsv" is assumed to be in the directory of the MGF file, so a `--clusters` argument is not given. Postnovo is highly parallelized, so the number of cores is increased from the default of 1 to the 32 available on the server.
+1. As part of the following command, Novor and PepNovo+ de novo sequences are generated from low-resolution spectra. A file named "MaRaCluster.clusters_p2.tsv" is assumed to be in the directory of the MGF file, so a `--clusters` argument is not given. The number of cores is increased from the default of 1 to the 32 available on the machine to take advantage of Postnovo's parallelization.
  
    `python main.py --mgf /path/to/spectra.mgf --frag_method CID --frag_resolution low --denovogui --cpus 32`
 
