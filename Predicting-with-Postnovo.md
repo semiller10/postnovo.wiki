@@ -16,7 +16,7 @@ By default, Postnovo writes a results file, "best_predictions.csv", to the direc
 
    `python main.py --mgf /path/to/spectra.mgf --frag_method HCD --frag_resolution high --filename spectra --deepnovo --cpus 32`
 
-4. By default, de novo sequence predictions with an estimated >50% posterior error probability of sequence correctness are reported. The following command reports all predictions, of any probability. It also raises the reported minimum sequence length to 9.
+4. By default, de novo sequence predictions with an estimated >50% posterior error probability of sequence correctness are reported. The following command reports all predictions, of any probability. It also raises the reported minimum sequence length from 7 to 9.
 
    `python main.py --mgf /path/to/spectra.mgf --frag_method CID --frag_resolution low --filename spectra --min_prob 0 --min_len 9 --cpus 32`
 
