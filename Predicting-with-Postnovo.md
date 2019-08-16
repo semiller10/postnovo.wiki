@@ -16,11 +16,11 @@ By default, Postnovo writes a results file, "best_predictions.csv", to the direc
 
    `python main.py --mgf /path/to/spectra.mgf --frag_method HCD --frag_resolution high --filename spectra --deepnovo --cpus 32`
 
-4. By default, de novo sequence predictions with an estimated >50% posterior error probability of sequence correctness are reported. The following command reports all predictions, of any probability. It also raises the reported minimum sequence length from 7 to 9.
+4. By default, de novo sequence predictions with an estimated >50% probability of sequence correctness are reported. The following command reports all predictions, of any probability. It also raises the reported minimum sequence length from 7 to 9.
 
    `python main.py --mgf /path/to/spectra.mgf --frag_method CID --frag_resolution low --filename spectra --min_prob 0 --min_len 9 --cpus 32`
 
-Since Postnovo can find subsequences ("tags"), it has a tendency to select shorter, higher-scoring subsequences that encompass the most confidently identified amino acids when the selection of the final prediction from the set of Postnovo candidates is decided by probability score alone. These candidates often have similar scores but differing lengths, so Postnovo allows score to be traded off for length in choosing the final prediction. The maximum score that can be sacrificed per percent change in sequence length is 0.0035, by default, equivalent to a sacrifice of 0.05 in order to add 1 amino acid to a length 7 sequence (0.0035 = 0.05 / (1/7 * 100)), or a sacrifice of 0.025 to add 1 amino acid to a length 14 sequence. The final prediction cannot be reduced below the minimum score of reported sequences (by default, 0.5).
+Since Postnovo can find subsequences ("tags"), it has a tendency to select shorter, higher-scoring subsequences that encompass the most confidently identified amino acids when the selection of the final prediction from the set of Postnovo candidates is decided by the estimated probability of sequence correctness (score) alone. These candidates often have similar scores but differing lengths, so Postnovo allows score to be traded off for length in choosing the final prediction. The maximum score that can be sacrificed per percent change in sequence length is 0.0035, by default -- equivalent to a score sacrifice of 0.05 in order to add 1 amino acid to a length 7 sequence (0.0035 = 0.05 / (1/7 * 100)), or a sacrifice of 0.025 to add 1 amino acid to a length 14 sequence. The final prediction cannot be reduced below the minimum score of reported sequences (by default, 0.5).
 
 5. The following command doubles the score that can be sacrificed per unit length extension from 0.0035 to 0.007.
 
